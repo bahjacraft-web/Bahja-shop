@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Connexion - Bahja Shop</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="auth-page">
+      <section class="auth-brand">
+        <a class="brand-mark" href="/shop.html">
+          <span class="brand-icon">B</span>
+          Bahja Shop
+        </a>
+        <div class="auth-brand-copy">
+          <h2>Bienvenue chez Bahja.</h2>
+          <p>Découvrez des produits sélectionnés, suivez vos commandes et profitez d'une expérience d'achat simple.</p>
+        </div>
+      </section>
+
+      <section class="auth-panel">
+        <div class="auth-card">
+          <h1>Connexion</h1>
+          <p class="auth-subtitle">Content de vous revoir. Entrez vos informations.</p>
+
+          <form id="login-form">
+            <div class="field">
+              <label for="email">Adresse email</label>
+              <input id="email" type="email" name="email" placeholder="nom@exemple.com" required />
+            </div>
+
+            <div class="field">
+              <div class="field-row">
+                <label for="password">Mot de passe</label>
+              </div>
+              <div class="password-wrap">
+                <input id="password" type="password" name="password" placeholder="Votre mot de passe" required />
+                <button class="password-toggle" type="button" aria-label="Afficher le mot de passe">Afficher</button>
+              </div>
+            </div>
+
+            <button class="primary-button" type="submit">Se connecter</button>
+          </form>
+
+          <p id="login-message" class="status-message" role="status"></p>
+          <p class="auth-switch">
+            Nouveau chez Bahja ?
+            <a href="/inscription.html">Créer un compte</a>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="customer-footer">
+      <div class="customer-footer-inner">
+        <p>Besoin d'aide ? <a href="tel:+212768898254">+212 768 898 254</a></p>
+        <a class="whatsapp-support" href="https://wa.me/212768898254" target="_blank" rel="noopener noreferrer">WhatsApp Support</a>
+        <nav class="legal-links" aria-label="Informations légales">
+          <a href="/terms.html">Conditions</a><a href="/returns.html">Retours</a><a href="/privacy.html">Confidentialité</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script src="/js/login.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inscription - Bahja Shop</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="auth-page">
+      <section class="auth-brand">
+        <a class="brand-mark" href="/shop.html">
+          <span class="brand-icon">B</span>
+          Bahja Shop
+        </a>
+        <div class="auth-brand-copy">
+          <h2>Votre prochain favori vous attend.</h2>
+          <p>Créez votre compte pour acheter, suivre vos commandes et sauvegarder vos préférences.</p>
+        </div>
+      </section>
+
+      <section class="auth-panel">
+        <div class="auth-card">
+          <h1>Créer un compte</h1>
+          <p class="auth-subtitle">Quelques informations suffisent pour commencer.</p>
+
+          <form id="register-form">
+            <div class="field">
+              <label for="nom">Nom complet</label>
+              <input id="nom" type="text" name="nom" placeholder="Votre nom" required />
+            </div>
+            <div class="field">
+              <label for="email">Adresse email</label>
+              <input id="email" type="email" name="email" placeholder="nom@exemple.com" required />
+            </div>
+            <div class="field">
+              <label for="password">Mot de passe</label>
+              <div class="password-wrap">
+                <input id="password" type="password" name="password" minlength="8" placeholder="Minimum 8 caractères" required />
+                <button class="password-toggle" type="button" aria-label="Afficher le mot de passe">Afficher</button>
+              </div>
+            </div>
+            <button class="primary-button" type="submit">Créer mon compte</button>
+          </form>
+
+          <p id="message" class="status-message" role="status"></p>
+          <p class="auth-switch">
+            Vous avez déjà un compte ?
+            <a href="/">Se connecter</a>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="customer-footer">
+      <div class="customer-footer-inner">
+        <p>Besoin d'aide ? <a href="tel:+212768898254">+212 768 898 254</a></p>
+        <a class="whatsapp-support" href="https://wa.me/212768898254" target="_blank" rel="noopener noreferrer">WhatsApp Support</a>
+        <nav class="legal-links" aria-label="Informations légales">
+          <a href="/terms.html">Conditions</a><a href="/returns.html">Retours</a><a href="/privacy.html">Confidentialité</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script src="/js/register.js" defer></script>
+  </body>
+</html>

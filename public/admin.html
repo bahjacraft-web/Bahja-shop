@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Administration - Bahja Shop</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar" id="admin-sidebar">
+        <a class="sidebar-brand" href="/admin.html">
+          <span class="brand-icon" style="width:36px;height:36px">B</span>
+          <span class="sidebar-brand-label">Bahja Admin</span>
+        </a>
+        <nav>
+          <a class="nav-item active" href="/admin.html" title="Vue générale"><span class="nav-icon">⌂</span><span class="nav-label">Vue générale</span></a>
+          <a class="nav-item" href="/shop.html" title="Voir la boutique"><span class="nav-icon">▣</span><span class="nav-label">Voir la boutique</span></a>
+          <a class="nav-item" href="/admin.html#products" title="Produits"><span class="nav-icon">◇</span><span class="nav-label">Produits</span></a>
+          <a class="nav-item" href="/admin.html#supplier-import" title="Importer un produit"><span class="nav-icon">＋</span><span class="nav-label">Import fournisseur</span></a>
+          <a class="nav-item" href="/admin.html#orders" title="Commandes"><span class="nav-icon">▤</span><span class="nav-label">Commandes</span></a>
+          <a class="nav-item" href="/admin.html#categories" title="Catégories"><span class="nav-icon">▦</span><span class="nav-label">Catégories</span></a>
+          <a class="nav-item" id="admin-logout" href="#" title="Déconnexion"><span class="nav-icon">↪</span><span class="nav-label">Déconnexion</span></a>
+        </nav>
+      </aside>
+
+      <section class="dashboard-main">
+        <header class="dashboard-header">
+          <div class="dashboard-heading">
+            <button id="sidebar-toggle" class="admin-menu-toggle" type="button" aria-label="Réduire le menu" aria-expanded="true">
+              <span></span><span></span><span></span>
+            </button>
+            <div>
+            <p id="admin-welcome" style="margin:0 0 4px;color:#64748b">Tableau de bord vendeur</p>
+            <h1>Vue générale</h1>
+            </div>
+          </div>
+          <div class="avatar" id="admin-avatar">A</div>
+        </header>
+
+        <div class="kpi-grid">
+          <article class="kpi-card">
+            <div class="kpi-label">Chiffre d'affaires</div>
+            <div class="kpi-value" id="revenue">0 MAD</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-label">Profit estimé (livrées/payées)</div>
+            <div class="kpi-value" id="estimated-profit">0 MAD</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-label">Commandes COD</div>
+            <div class="kpi-value" id="orders-count">0</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-label">Produits actifs</div>
+            <div class="kpi-value" id="products-count">0</div>
+          </article>
+        </div>
+
+        <section class="panel" id="products">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-eyebrow">Catalogue</p>
+              <h2>Ajouter un produit</h2>
+            </div>
+            <span class="product-hint">Les produits actifs apparaissent dans la boutique.</span>
+          </div>
+
+          <form id="product-form" class="product-create-form">
+            <div class="field">
+              <label for="product-name">Nom du produit</label>
+              <input id="product-name" name="name" class="form-input" maxlength="120" required />
+            </div>
+            <div class="field">
+              <label for="product-price">Prix (MAD)</label>
+              <input id="product-price" name="price" class="form-input" type="number" min="0" step="0.01" required />
+            </div>
+            <div class="field">
+              <label for="product-discount">Prix remisé (optionnel)</label>
+              <input id="product-discount" name="discountPrice" class="form-input" type="number" min="0" step="0.01" />
+            </div>
+            <div class="field">
+              <label for="product-stock">Stock</label>
+              <input id="product-stock" name="stock" class="form-input" type="number" min="0" step="1" value="1" required />
+            </div>
+            <div class="field product-description-field">
+              <label for="product-description">Description</label>
+              <textarea id="product-description" name="description" class="form-input" rows="3" maxlength="5000"></textarea>
+            </div>
+            <div class="field product-image-field">
+              <label for="product-image">Importer l'image du produit</label>
+              <input
+                id="product-image"
+                name="image"
+                class="form-input file-input"
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                required
+              />
+              <span class="field-help">JPG, PNG ou WEBP · 5 Mo maximum</span>
+              <img id="image-preview" class="image-preview" alt="Aperçu de l'image choisie" hidden />
+            </div>
+            <label class="product-status-toggle">
+              <input name="status" type="checkbox" checked />
+              <span>Publier immédiatement</span>
+            </label>
+            <button id="product-submit" class="primary-button product-submit" type="submit">Ajouter à la boutique</button>
+          </form>
+          <p id="product-message" class="status-message" role="status" style="text-align:left"></p>
+
+          <div class="product-list-heading">
+            <h2>Mes produits</h2>
+            <button id="refresh-products" class="secondary-button" type="button">Actualiser</button>
+          </div>
+          <div id="admin-products" class="admin-product-list">
+            <p class="empty-state">Chargement des produits…</p>
+          </div>
+        </section>
+
+        <section class="panel" id="supplier-import">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-eyebrow">Catalogue fournisseur</p>
+              <h2>Importer un produit</h2>
+            </div>
+            <span class="product-hint">Prix calculé avec une marge de 25 %.</span>
+          </div>
+          <form id="supplier-import-form" class="product-create-form">
+            <div class="field">
+              <label for="supplier-sku">SKU</label>
+              <input id="supplier-sku" class="form-input" maxlength="64" required />
+            </div>
+            <div class="field">
+              <label for="supplier-title">Titre</label>
+              <input id="supplier-title" class="form-input" maxlength="120" required />
+            </div>
+            <div class="field">
+              <label for="supplier-cost">Coût fournisseur (MAD)</label>
+              <input id="supplier-cost" class="form-input" type="number" min="0.01" step="0.01" />
+            </div>
+            <div class="field">
+              <label for="supplier-stock">Stock</label>
+              <input id="supplier-stock" class="form-input" type="number" min="1" step="1" />
+            </div>
+            <div class="field">
+              <label for="supplier-category">Catégorie (slug)</label>
+              <input id="supplier-category" class="form-input" maxlength="80" placeholder="home-and-kitchen" />
+            </div>
+            <div class="field">
+              <label for="supplier-url">Lien fournisseur HTTPS</label>
+              <input id="supplier-url" class="form-input" type="url" />
+            </div>
+            <div class="field">
+              <label for="supplier-image-url">URL principale de l'image (HTTPS autorisé)</label>
+              <input id="supplier-image-url" class="form-input" type="url" />
+            </div>
+            <div class="field">
+              <label for="supplier-image-urls">Autres images (une URL par ligne)</label>
+              <textarea id="supplier-image-urls" class="form-input" rows="3"></textarea>
+            </div>
+            <div class="field">
+              <label for="supplier-image-file">Ou importer une image locale</label>
+              <input id="supplier-image-file" class="form-input file-input" type="file" accept="image/jpeg,image/png,image/webp" />
+              <span class="field-help">JPG, PNG ou WEBP · 5 Mo maximum</span>
+            </div>
+            <div class="field product-description-field">
+              <label for="supplier-description">Description</label>
+              <textarea id="supplier-description" class="form-input" rows="3" maxlength="5000"></textarea>
+            </div>
+            <label class="product-status-toggle">
+              <input id="supplier-draft" type="checkbox" checked />
+              <span>Importer comme brouillon</span>
+            </label>
+            <button id="supplier-import-submit" class="primary-button product-submit" type="submit">Importer le produit</button>
+          </form>
+          <p id="supplier-import-message" class="status-message admin-message" role="status"></p>
+        </section>
+
+        <section class="panel" id="orders">
+          <h2 style="margin-top:0">Commandes COD</h2>
+          <p id="orders-message" class="status-message admin-message" role="status"></p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>N° commande</th>
+                  <th>Client et livraison</th>
+                  <th>Articles / fournisseur</th>
+                  <th>Total</th>
+                  <th>Paiement</th>
+                  <th>Statut / action</th>
+                </tr>
+              </thead>
+              <tbody id="orders-body">
+                <tr><td colspan="6">Chargement...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="/js/admin.js" defer></script>
+  </body>
+</html>

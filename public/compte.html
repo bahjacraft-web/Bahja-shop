@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mon compte - Bahja Shop</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand-mark" style="color:#047857" href="/shop.html">
+        <span class="brand-icon" style="background:#047857;border:0;color:white">B</span>
+        Bahja Shop
+      </a>
+      <nav>
+        <a href="/shop.html">Boutique</a>
+      </nav>
+    </header>
+
+    <main class="account-grid">
+      <aside class="profile-card">
+        <div id="profile-avatar" class="profile-avatar">U</div>
+        <h2 id="profile-name" style="margin:8px 0 4px">Utilisateur</h2>
+        <p id="profile-email" style="margin:0;color:#64748b"></p>
+        <button id="logout" class="primary-button" type="button" style="margin-top:24px">Se déconnecter</button>
+      </aside>
+
+      <section class="account-panel">
+        <h1 style="margin-top:0">Mon compte</h1>
+        <div class="field">
+          <label>Nom complet</label>
+          <input id="account-name" class="form-input" type="text" />
+        </div>
+        <div class="field">
+          <label>Adresse email</label>
+          <input id="account-email" class="form-input" type="email" readonly />
+        </div>
+        <button id="save-profile" class="primary-button" type="button" style="max-width:220px">
+          Enregistrer
+        </button>
+        <p id="account-message" class="status-message" style="text-align:left"></p>
+
+        <h2>Mes commandes</h2>
+        <div class="panel" style="margin-top:12px">
+          <p style="margin:0;color:#64748b">Aucune commande pour le moment.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="customer-footer">
+      <div class="customer-footer-inner">
+        <p>Besoin d'aide ? <a href="tel:+212768898254">+212 768 898 254</a></p>
+        <a class="whatsapp-support" href="https://wa.me/212768898254" target="_blank" rel="noopener noreferrer">WhatsApp Support</a>
+        <nav class="legal-links" aria-label="Informations légales">
+          <a href="/terms.html">Conditions</a><a href="/returns.html">Retours</a><a href="/privacy.html">Confidentialité</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script src="/js/account.js" defer></script>
+  </body>
+</html>
